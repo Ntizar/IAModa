@@ -42,7 +42,7 @@ python <ruta-al-repo-Aurora>/scripts/auditar-uso.py index.html
 | 03 Plan | 12 sesiones en tabla apilable + bloques A/B/C |
 | 04 Demos | 5 demos interactivas (SVG + 2 canvas + tablas + checklist) |
 | 05 Probador 3D | maniquí paramétrico + 5 prendas que se autoajustan + patrón y descarga SVG |
-| 06 Herramientas | 5 pestañas × 31 fichas, cada una con nivel de alcance (1-4), «te lleva a» y «techo» |
+| 06 Herramientas | 5 pestañas × 32 fichas, cada una con nivel de alcance (1-4), «te lleva a» y «techo» |
 | 07 Ejercicios | 2 ejercicios completos: enunciado, entregables, rúbrica y trampa |
 | 08 Evaluación | rúbrica de 5 ejes, riesgos, kit de arranque |
 

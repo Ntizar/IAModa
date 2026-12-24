@@ -63,3 +63,26 @@ Lo que sigue está comprobado en la VM, no copiado del README de cada repo.
 - Procedencia: *reconstrucción libre inspirada en HandRef (<https://handref.top/>) de moayuisuda,
   hecha con asistencia de IA*. Sin repo ni licencia publicada: **se usa, no se copia**.
 - **Decisión (24-dic)**: se usa tal cual en clase (ficha en la pestaña Imagen).
+
+## 4 · ClothLab 3D — estudio de referencia con packs para ControlNet
+
+- Repo: <https://github.com/aronhy/clothlab-3d> · demo: <https://aronhy.github.io/clothlab-3d/>
+- **Licencia propietaria** (`LICENSE`, 24-dic-2026): «ver el repositorio o usar la demo no concede
+  licencia para copiar, bifurcar, modificar, replicar, reempaquetar, sublicenciar ni vender, en
+  todo o en parte, con o sin ánimo de lucro». Se usa la demo y se aprende de la idea; **no se copia
+  código, prendas ni shaders**. El maniquí viene de MakeHuman/MPFB2 (CC0).
+- 105 estrellas en 4 días (creado el 20-dic). Three.js + solver **XPBD** propio en el navegador
+  (`src/cloth-engine.js`, 1.407 líneas): subpasos, restricciones de distancia y flexión, colisión
+  propia con hash espacial, viento en vórtice, cámara lenta, colisionador del cuerpo por cortes
+  orientados (`MannequinCollider`: 36 cortes × 24 sectores), costuras que se desatan
+  (`RibbonTail`), cortes con poda de triángulos y pila de deshacer.
+- 9 prendas y 10 tejidos definidos en procedimental (`src/garments.js`, 1.849 líneas), capa de
+  medias translúcidas, motor de pose de 20 huesos con 6 poses, seguimiento de mano con MediaPipe
+  (`vendor/mediapipe`), import local de OBJ/GLB/GLTF, enlaces compartibles.
+- **Lo que de verdad nos enseña** (`src/creator-export.js`, 541 líneas): el export **multi-pasada
+  alineado al píxel en ZIP** — `Studio RGB` + PNG transparente + **profundidad (depth_controlnet)**
+  + **normal (normal_controlnet)** + wireframe + metadatos de cuerpo y cámara. Es la forma
+  correcta de alimentar ControlNet sin pedirle a la IA que adivine la silueta.
+- Verificado: la demo carga en Chromium headless (maniquí con pañuelo de seda translúcido, panel
+  de Wardrobe & FX, 168 cm · 51 kg · 86-60-90) — renderizado por software aquí, con GPU en un
+  portátil va fluido.
