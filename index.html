@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De la idea a la prenda · IA aplicada al ciclo del producto de moda</title>
-<meta name="description" content="Plan de estudios y taller de herramientas: IA aplicada al patronaje, la simulación, el tejido, la campaña, la ficha técnica y el pasaporte digital europeo.">
+<meta name="description" content="Lo que sabrás hacer al terminar: escribir una prenda como código, coserla con costuras reales y verla caer según su tejido en un solver de tela, además de tejido y estampado, campaña, ficha técnica y pasaporte digital europeo.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Ntizar/Aurora@v10.5.0/tokens.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Ntizar/Aurora@v10.5.0/packs/all.css">
 <script type="importmap">
@@ -135,6 +135,9 @@
 /* tabla de coste: en movil no impone ancho minimo (base 1 columna, crece a 640) */
 #demo-ficha .nz-table { min-width: 0; }
 @media (min-width: 640px) { #demo-ficha .nz-table { min-width: 30rem; } }
+/* indice de aprendizajes: referencia en su propia linea */
+.cm-saber .nz-list__item > span { min-width: 0; }
+.cm-ref { display: block; margin-top: 2px; }
 </style>
 </head>
 <body class="nz">
@@ -143,6 +146,7 @@
 <nav class="nz-navbar nz-navbar--bordered" aria-label="Secciones del documento">
   <span class="nz-navbar__brand"><svg class="nz-icon" aria-hidden="true"><use href="https://cdn.jsdelivr.net/gh/Ntizar/Aurora@v10.5.0/iconos/sprite.svg#nz-i-053"/></svg>Idea&nbsp;→&nbsp;prenda</span>
   <span class="nz-navbar__links">
+    <a class="nz-navbar__link" href="#aprender">Aprender</a>
     <a class="nz-navbar__link" href="#tesis">Tesis</a>
     <a class="nz-navbar__link" href="#cadena">Cadena</a>
     <a class="nz-navbar__link" href="#plan">Plan</a>
@@ -160,7 +164,7 @@
 <header class="nz-container cm-sec cm-sec--hero" id="arriba">
   <p class="cm-eyebrow"><span class="nz-badge nz-badge--brand">Propuesta de asignatura</span> Máster de diseño y tecnología de moda</p>
   <h1 class="nz-h1" style="margin-block:var(--nz-space-3) var(--nz-space-4);max-width:22ch">De la idea a la prenda</h1>
-  <p class="nz-lead" style="max-width:64ch">Doce sesiones para que un diseñador use la IA en <strong class="nz-text--peso-fuerte">todo el ciclo del producto</strong>: patrón, simulación, tejido, campaña, ficha técnica y pasaporte digital europeo. Con una regla que ordena el curso entero: cada clase deja un artefacto que se puede romper.</p>
+  <p class="nz-lead" style="max-width:64ch">Doce sesiones para que un diseñador use la IA en <strong class="nz-text--peso-fuerte">todo el ciclo del producto</strong>. Lo que sabrás hacer al terminar: escribir una prenda como código, coserla con costuras reales y hacerla caer sobre un cuerpo —en lana o en seda, con la física de cada tejido— antes de cortar un metro. Con una regla que ordena el curso entero: cada clase deja un artefacto que se puede romper.</p>
 
   <div class="cm-kpis" style="margin-block:var(--nz-space-6)">
     <div class="nz-kpi"><span class="nz-kpi__label">Sesiones</span><span class="nz-kpi__value">12</span><span class="nz-kpi__delta">2,5 h cada una</span></div>
@@ -177,15 +181,68 @@
   </div>
 
   <div class="nz-callout nz-callout--tip" style="margin-top:var(--nz-space-6)">
-    <p><strong class="nz-text--peso-fuerte">No es una maqueta.</strong> Las demos de esta página calculan de verdad: el patrón se redibuja con tus medidas, la tela se simula con física de muelles, el estampado repite sin costura, la ficha recalcula consumo y coste, y el pasaporte valida campos obligatorios. Lo que no verás aquí es una imagen generada por IA haciéndose pasar por una prenda que existe.</p>
+    <p><strong class="nz-text--peso-fuerte">No es una maqueta.</strong> Las demos de esta página calculan de verdad: el patrón se redibuja con tus medidas, la tela se simula con física de muelles, el estampado repite sin costura, la ficha recalcula consumo y coste, y el pasaporte valida campos obligatorios. Y el índice de abajo dice, punto por punto, qué sabrás hacer al terminar. Lo que no verás aquí es una imagen generada por IA haciéndose pasar por una prenda que existe.</p>
   </div>
 </header>
 <!--FIN:B2-->
+<section class="nz-container cm-sec" id="aprender">
+  <p class="cm-eyebrow"><span class="cm-num">01</span> El índice del curso</p>
+  <div class="cm-head">
+    <h2 class="nz-h2">Lo que sabrás hacer al terminar</h2>
+    <p class="nz-lead">No es una lista de temas: es una lista de cosas que podrás hacer y demostrar. Cada punto dice en qué sesión se aprende y con qué artefacto se prueba. La fuente de verdad es esa entrega, no el apunte.</p>
+  </div>
+
+  <div class="cm-grid2 cm-saber">
+    <div class="cm-panel">
+      <div class="cm-panel__cap"><h3 class="nz-h3" style="margin:0">Mirar y decidir</h3><span class="nz-badge nz-badge--brand">bloque A</span></div>
+      <ul class="nz-list nz-list--check nz-list--compact">
+        <li class="nz-list__item"><span>Auditar una imagen de IA de moda y señalar en dos minutos las costuras, tramas o medidas imposibles. <span class="cm-mini cm-ref">Sesión 01 · auditoría con rúbrica propia</span></span></li>
+        <li class="nz-list__item"><span>Buscar en veinte años de archivo de una marca por significado, no por etiquetas: «chaqueta de trabajo azul con bolsillo oblicuo». <span class="cm-mini cm-ref">Sesión 02 · buscador propio con FashionCLIP</span></span></li>
+        <li class="nz-list__item"><span>Elegir herramienta con criterio: qué es gratis para siempre, qué es demo, qué exige GPU y qué licencia tiene. <span class="cm-mini cm-ref">Taller de herramientas · 32 fichas con alcance y techo</span></span></li>
+        <li class="nz-list__item"><span>Leer el informe de ajuste de CLO o Style3D y exportar hacia ellos sin depender de su licencia. <span class="cm-mini cm-ref">Sesiones 05 y 12 · DXF y AAMA</span></span></li>
+      </ul>
+    </div>
+    <div class="cm-panel">
+      <div class="cm-panel__cap"><h3 class="nz-h3" style="margin:0">Escribir la prenda</h3><span class="nz-badge nz-badge--accent">bloque B</span></div>
+      <ul class="nz-list nz-list--check nz-list--compact">
+        <li class="nz-list__item"><span>Escribir un patrón como función con GarmentCode: cambias pecho, cintura o largo y la sisa, el escote y la copa se recalculan solos. <span class="cm-mini cm-ref">Sesión 03 · camiseta base en tres cuerpos</span></span></li>
+        <li class="nz-list__item"><span>Llevar una foto o un boceto a patrón con un modelo de visión (ChatGarment, AIpparel) y escribir el informe de por qué falla. <span class="cm-mini cm-ref">Sesión 04 · patrón + informe de fallos</span></span></li>
+        <li class="nz-list__item"><span>Coser el patrón con costuras reales —no una malla pegada al cuerpo— y hacerlo caer sobre tu avatar con física de tela: en Blender (opensew-2, Cloth Lab, FormFabric) o con el solver neural NeDO. <span class="cm-mini cm-ref">Sesión 05 · prenda drapeada y test de marcha</span></span></li>
+        <li class="nz-list__item"><span>Cambiar densidad, rigidez y fricción del tejido y ver que la misma prenda cae tiesa en lana de 620 g/m² y fluida en seda de 85 g/m². <span class="cm-mini cm-ref">Sesiones 05 y 08 · comparativa de caída por tejido</span></span></li>
+      </ul>
+    </div>
+    <div class="cm-panel">
+      <div class="cm-panel__cap"><h3 class="nz-h3" style="margin:0">Tejido, imagen y ficha</h3><span class="nz-badge nz-badge--accent">bloque B</span></div>
+      <ul class="nz-list nz-list--check nz-list--compact">
+        <li class="nz-list__item"><span>Exportar el patrón a SVG 1:1, PDF A4 por teselas o DXF, imprimirlo al 100 % y montarlo. <span class="cm-mini cm-ref">Sesión 06 · patrón impreso y probado en tela</span></span></li>
+        <li class="nz-list__item"><span>Generar un rapport de 30 × 30 cm que repite sin costura y sacar su ficha de impresión: sustrato, tintas y sistema. <span class="cm-mini cm-ref">Sesión 07 · rapport + ficha</span></span></li>
+        <li class="nz-list__item"><span>Asignar materialidad PBR con caída creíble y pasarla a la simulación. <span class="cm-mini cm-ref">Sesión 08 · material con peso y rigidez</span></span></li>
+        <li class="nz-list__item"><span>Montar una campaña de seis imágenes con la prenda real, un modelo consistente y la misma luz, etiquetando lo generado. <span class="cm-mini cm-ref">Sesión 09 · campaña de seis</span></span></li>
+        <li class="nz-list__item"><span>Convertir un boceto en ficha técnica: BOM, puntos de medida, escalado, consumo de tejido, merma y coste unitario. <span class="cm-mini cm-ref">Sesión 10 · tech pack exportable</span></span></li>
+      </ul>
+    </div>
+    <div class="cm-panel">
+      <div class="cm-panel__cap"><h3 class="nz-h3" style="margin:0">Cerrar el ciclo</h3><span class="nz-badge nz-badge--brand">bloque C</span></div>
+      <ul class="nz-list nz-list--check nz-list--compact">
+        <li class="nz-list__item"><span>Optimizar la marcada con dirección de hilo y sacar de ahí el margen real de la prenda. <span class="cm-mini cm-ref">Sesión 10 · consumo y coste</span></span></li>
+        <li class="nz-list__item"><span>Montar el pasaporte digital de una prenda: los ocho campos con su fuente y un QR que abre el registro. <span class="cm-mini cm-ref">Sesión 11 · DPP verificable</span></span></li>
+        <li class="nz-list__item"><span>Comparar la prenda simulada con la cosida y documentar la desviación en una tabla que la explica, no la esconde. <span class="cm-mini cm-ref">Ejercicio 1 · tabla de desviaciones</span></span></li>
+        <li class="nz-list__item"><span>Entregar un repositorio con el que otro alumno puede repetir el proyecto de cero. <span class="cm-mini cm-ref">Sesión 12 · cápsula, prenda física y repo</span></span></li>
+      </ul>
+      <p class="cm-mini" style="margin-block:var(--nz-space-3) 0">La lista entera suma 17 cosas: 4 de criterio, 9 de cadena digital y 4 de cierre.</p>
+    </div>
+  </div>
+
+  <div class="nz-callout nz-callout--note" style="margin-top:var(--nz-space-6)">
+    <p><strong class="nz-text--peso-fuerte">Y lo que no sabrás hacer:</strong> sustituir a un patronista ni aprobar una muestra sin coserla. Una simulación descarta; la tela decide. Quien te diga lo contrario no ha vivido el eslabón 5.</p>
+  </div>
+</section>
+
 <section class="nz-container cm-sec" id="tesis">
-  <p class="cm-eyebrow"><span class="cm-num">01</span> La tesis</p>
+  <p class="cm-eyebrow"><span class="cm-num">02</span> La tesis</p>
   <div class="cm-head">
     <h2 class="nz-h2">Todo el mundo enseña la capa de arriba. El valor está en las de abajo.</h2>
-    <p class="nz-lead">La IA generativa de imagen es la parte fácil: caduca cada trimestre y no distingue a un diseñador de otro. Lo que sí distingue es saber meterla en el resto de la cadena, donde hay patrón, tejido, márgenes y una fábrica esperando un dato.</p>
+    <p class="nz-lead">La IA generativa de imagen es la parte fácil: caduca cada trimestre y no distingue a un diseñador de otro. Lo que sí distingue es saber meterla en el resto de la cadena, donde hay patrón, costura, tejido, márgenes y una fábrica esperando un dato.</p>
   </div>
 
   <div class="cm-grid2">
@@ -202,7 +259,8 @@
     <div class="cm-panel">
       <div class="cm-panel__cap"><h3 class="nz-h3">La cadena que sí distingue</h3><span class="nz-badge nz-badge--brand">el hueco</span></div>
       <ul class="nz-list nz-list--check">
-        <li class="nz-list__item">Patrón parametrizado: la prenda cambia con el cuerpo y el tejido.</li>
+        <li class="nz-list__item">Patrón parametrizado: la prenda cambia con el cuerpo y con el tejido.</li>
+        <li class="nz-list__item">Tela cosida de verdad: el mismo patrón cae tieso en lana y fluye en seda.</li>
         <li class="nz-list__item">Simulación que se puede desmentir cosiéndola en tela real.</li>
         <li class="nz-list__item">Estampado que repite sin costura y aguanta la impresión.</li>
         <li class="nz-list__item">Ficha técnica, consumo de tejido y coste en minutos, no en semanas.</li>
@@ -218,7 +276,7 @@
 </section>
 <!--FIN:B3-->
 <section class="nz-container cm-sec" id="cadena">
-  <p class="cm-eyebrow"><span class="cm-num">02</span> La cadena del producto</p>
+  <p class="cm-eyebrow"><span class="cm-num">03</span> La cadena del producto</p>
   <div class="cm-head">
     <h2 class="nz-h2">Nueve eslabones. En tres de ellos no hay competencia.</h2>
     <p class="nz-lead">Este es el mapa del curso. Cada eslabón dice qué hace bien la IA y dónde falla siempre, porque enseñar el fallo es más útil que enseñar el truco.</p>
@@ -256,7 +314,7 @@
       <span class="cm-eslabon__n">4</span>
       <div class="cm-eslabon__c">
         <div class="cm-panel__cap"><h3 class="nz-h3">Patrón: la prenda como código</h3><span class="nz-badge nz-badge--accent">diferencial · sesiones 3 y 4</span></div>
-        <p>Un patrón parametrizado no es un dibujo: es una función. Cambia el pecho y la sisa se recalcula sola; cambia el tejido y cambia la holgura. Con código se puede versionar, comparar y fabricar.</p>
+        <p>Un patrón parametrizado no es un dibujo: es una función. Cambia el pecho y la sisa se recalcula sola; cambia el tejido y cambia la holgura. GarmentCode lo escribe como configurador: paneles, pinzas y costuras que después se cosen de verdad. Con código se puede versionar, comparar y fabricar.</p>
         <p class="cm-mini"><strong class="nz-text--peso-fuerte">Falla en:</strong> geometría sin física. La copa de manga más larga que la sisa es el error clásico que ninguna IA detecta sin reglas.</p>
       </div>
     </div>
@@ -265,8 +323,8 @@
       <span class="cm-eslabon__n">5</span>
       <div class="cm-eslabon__c">
         <div class="cm-panel__cap"><h3 class="nz-h3">Simulación y fitting</h3><span class="nz-badge nz-badge--neutral">sesión 5</span></div>
-        <p>La prenda se cose en un motor de tela y cae sobre un avatar medido. Se prueban tres cuerpos antes de cortar un metro de tela.</p>
-        <p class="cm-mini"><strong class="nz-text--peso-fuerte">Falla en:</strong> el motor no es el tejido. Sirve para descartar, no para aprobar una muestra.</p>
+        <p>El patrón se cose con costuras reales y cae sobre un avatar medido. Con un solver neural como NeDO la misma prenda cambia con el tejido: lana de 620 g/m² cae tiesa, seda de 85 g/m² fluye. Se prueban tres cuerpos antes de cortar un metro de tela.</p>
+        <p class="cm-mini"><strong class="nz-text--peso-fuerte">Falla en:</strong> el motor no es el tejido. Sirve para descartar, no para aprobar una muestra — el espejo del taller sigue mandando. Y la física neural pide GPU NVIDIA con CUDA: sin ella se enseña con Blender o alquilando horas.</p>
       </div>
     </div>
   </div>
@@ -279,7 +337,7 @@
       <span class="cm-eslabon__n">6</span>
       <div class="cm-eslabon__c">
         <div class="cm-panel__cap"><h3 class="nz-h3">Tejido, estampado y colorway</h3><span class="nz-badge nz-badge--neutral">sesiones 7 y 8</span></div>
-        <p>Rapports que repiten sin costura, variantes de color sobre el mismo dibujo y texturas con caída creíble asignadas a la simulación.</p>
+        <p>Rapports que repiten sin costura, variantes de color sobre el mismo dibujo y texturas con caída creíble. El gramaje, la rigidez y la fricción entran en la simulación como parámetros del tejido.</p>
         <p class="cm-mini"><strong class="nz-text--peso-fuerte">Falla en:</strong> resolución, número de tintas y elasticidad real. Un estampado precioso en pantalla se rompe al repetirlo en 1,50 m de tela.</p>
       </div>
     </div>
@@ -324,7 +382,7 @@
       <h3 class="nz-h3" style="margin-top:0">Lo que se lleva el alumno</h3>
       <div class="nz-dl nz-dl--2col">
         <div class="nz-dl__row"><dt class="nz-dl__dt">Patrones</dt><dd class="nz-dl__dd">1 parametrizado y 1 imprimible</dd></div>
-        <div class="nz-dl__row"><dt class="nz-dl__dt">Simulación</dt><dd class="nz-dl__dd">prenda cosida sobre su avatar</dd></div>
+        <div class="nz-dl__row"><dt class="nz-dl__dt">Simulación</dt><dd class="nz-dl__dd">prenda cosida sobre su avatar, lana frente a seda</dd></div>
         <div class="nz-dl__row"><dt class="nz-dl__dt">Tejido</dt><dd class="nz-dl__dd">rapport 30 × 30 cm + ficha de impresión</dd></div>
         <div class="nz-dl__row"><dt class="nz-dl__dt">Negocio</dt><dd class="nz-dl__dd">tech pack con consumo y coste</dd></div>
         <div class="nz-dl__row"><dt class="nz-dl__dt">Normativa</dt><dd class="nz-dl__dd">pasaporte digital de una prenda</dd></div>
@@ -334,10 +392,10 @@
 </section>
 <!--FIN:B5-->
 <section class="nz-container cm-sec" id="plan">
-  <p class="cm-eyebrow"><span class="cm-num">03</span> Plan de estudios</p>
+  <p class="cm-eyebrow"><span class="cm-num">04</span> Plan de estudios</p>
   <div class="cm-head">
-    <h2 class="nz-h2">Doce sesiones, doce artefactos</h2>
-    <p class="nz-lead">Tres bloques: criterio (2 sesiones), cadena digital (7) e industria y responsabilidad (3). Ninguna sesión acaba sin algo que el alumno pueda abrir, imprimir o escanear.</p>
+    <h2 class="nz-h2">Doce sesiones, doce cosas que sabrás hacer</h2>
+    <p class="nz-lead">Tres bloques: criterio (2 sesiones), cadena digital (7) e industria y responsabilidad (3). Cada sesión acaba con un artefacto que se abre, se imprime o se escanea, y con una frase que dice qué podrás hacer con él.</p>
   </div>
 
   <div class="cm-pillrow" style="margin-bottom:var(--nz-space-4)">
@@ -350,32 +408,32 @@
     <table class="nz-table nz-table--apilable nz-table--comfortable nz-table--hover">
       <caption class="nz-table__caption">Programa de la asignatura · 12 × 2,5 h = 30 h presenciales</caption>
       <thead>
-        <tr><th scope="col">#</th><th scope="col">Sesión</th><th scope="col">Herramienta</th><th scope="col">Artefacto que se lleva</th></tr>
+        <tr><th scope="col">#</th><th scope="col">Sesión</th><th scope="col">Herramienta</th><th scope="col">Artefacto que se lleva</th><th scope="col">Podrás hacer</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">01</th><td data-etiqueta="Sesión">Qué es y qué no es la IA en moda</td><td data-etiqueta="Herramienta">LLM y modelos de visión, sin software de moda</td><td data-etiqueta="Artefacto">Auditoría de 5 resultados de IA con rúbrica propia</td></tr>
-        <tr><th scope="row">02</th><td data-etiqueta="Sesión">El archivo como memoria de la marca</td><td data-etiqueta="Herramienta">FashionCLIP, embeddings, búsqueda semántica</td><td data-etiqueta="Artefacto">Buscador de 200 imágenes del taller</td></tr>
-        <tr><th scope="row">03</th><td data-etiqueta="Sesión">Patrón paramétrico I: la prenda como código</td><td data-etiqueta="Herramienta">Python + GarmentCode · alternativa visual Seamly2D</td><td data-etiqueta="Artefacto">Camiseta base que se adapta a 3 cuerpos</td></tr>
-        <tr><th scope="row">04</th><td data-etiqueta="Sesión">Patrón paramétrico II: del boceto al JSON</td><td data-etiqueta="Herramienta">Modelo de visión → patrón (ChatGarment, AIpparel)</td><td data-etiqueta="Artefacto">Patrón generado + informe de por qué falla</td></tr>
-        <tr><th scope="row">05</th><td data-etiqueta="Sesión">Simulación y fitting</td><td data-etiqueta="Herramienta">Blender + add-on de costura (opensew, Cloth Lab)</td><td data-etiqueta="Artefacto">Prenda drapeada sobre avatar propio, con test de marcha</td></tr>
-        <tr><th scope="row">06</th><td data-etiqueta="Sesión">Del 3D al patrón imprimible</td><td data-etiqueta="Herramienta">seams-to-sewing-pattern, exportación SVG</td><td data-etiqueta="Artefacto">Patrón 1:1 impreso y probado en tela real</td></tr>
-        <tr><th scope="row">07</th><td data-etiqueta="Sesión">Tejido I: estampado que tilea</td><td data-etiqueta="Herramienta">ComfyUI + nodo de tiling sin costura</td><td data-etiqueta="Artefacto">Rapport 30 × 30 cm con ficha de impresión</td></tr>
-        <tr><th scope="row">08</th><td data-etiqueta="Sesión">Tejido II: textura y caída</td><td data-etiqueta="Herramienta">Materiales PBR, generación de texturas</td><td data-etiqueta="Artefacto">Material asignado con caída creíble</td></tr>
-        <tr><th scope="row">09</th><td data-etiqueta="Sesión">Imagen y campaña</td><td data-etiqueta="Herramienta">Try-on (CatVTON, IDM-VTON), IP-Adapter, luz</td><td data-etiqueta="Artefacto">Campaña de 6 imágenes con modelo consistente</td></tr>
-        <tr><th scope="row">10</th><td data-etiqueta="Sesión">Ficha técnica, consumo y coste</td><td data-etiqueta="Herramienta">LLM + plantilla, BOM/POM, marcada</td><td data-etiqueta="Artefacto">Tech pack exportable con coste FOB</td></tr>
-        <tr><th scope="row">11</th><td data-etiqueta="Sesión">Normativa y trazabilidad</td><td data-etiqueta="Herramienta">ESPR/DPP: extracción y validación de datos</td><td data-etiqueta="Artefacto">Pasaporte digital con soporte físico</td></tr>
-        <tr><th scope="row">12</th><td data-etiqueta="Sesión">Proyecto final y tribunal</td><td data-etiqueta="Herramienta">Todo el stack + marca invitada</td><td data-etiqueta="Artefacto">Cápsula de 4 looks + 1 prenda física + repositorio</td></tr>
+        <tr><th scope="row">01</th><td data-etiqueta="Sesión">Qué es y qué no es la IA en moda</td><td data-etiqueta="Herramienta">LLM y modelos de visión, sin software de moda</td><td data-etiqueta="Artefacto">Auditoría de 5 resultados de IA con rúbrica propia</td><td data-etiqueta="Podrás hacer">Auditar una imagen de IA</td></tr>
+        <tr><th scope="row">02</th><td data-etiqueta="Sesión">El archivo como memoria de la marca</td><td data-etiqueta="Herramienta">FashionCLIP, embeddings, búsqueda semántica</td><td data-etiqueta="Artefacto">Buscador de 200 imágenes del taller</td><td data-etiqueta="Podrás hacer">Buscar por significado</td></tr>
+        <tr><th scope="row">03</th><td data-etiqueta="Sesión">Patrón paramétrico I: la prenda como código</td><td data-etiqueta="Herramienta">Python + GarmentCode · alternativa visual Seamly2D</td><td data-etiqueta="Artefacto">Camiseta base que se adapta a 3 cuerpos</td><td data-etiqueta="Podrás hacer">Escribir el patrón como función</td></tr>
+        <tr><th scope="row">04</th><td data-etiqueta="Sesión">Patrón paramétrico II: del boceto al JSON</td><td data-etiqueta="Herramienta">Modelo de visión → patrón (ChatGarment, AIpparel)</td><td data-etiqueta="Artefacto">Patrón generado + informe de por qué falla</td><td data-etiqueta="Podrás hacer">Del boceto al patrón</td></tr>
+        <tr><th scope="row">05</th><td data-etiqueta="Sesión">Simulación y fitting</td><td data-etiqueta="Herramienta">Blender + opensew-2 · Cloth Lab · NeDO (solver neural) sobre patrones de GarmentCode</td><td data-etiqueta="Artefacto">Prenda cosida y drapeada sobre avatar propio, con test de marcha y lana frente a seda</td><td data-etiqueta="Podrás hacer">Coser y comparar tejidos</td></tr>
+        <tr><th scope="row">06</th><td data-etiqueta="Sesión">Del 3D al patrón imprimible</td><td data-etiqueta="Herramienta">seams-to-sewing-pattern, exportación SVG</td><td data-etiqueta="Artefacto">Patrón 1:1 impreso y probado en tela real</td><td data-etiqueta="Podrás hacer">Imprimir a escala 1:1</td></tr>
+        <tr><th scope="row">07</th><td data-etiqueta="Sesión">Tejido I: estampado que tilea</td><td data-etiqueta="Herramienta">ComfyUI + nodo de tiling sin costura</td><td data-etiqueta="Artefacto">Rapport 30 × 30 cm con ficha de impresión</td><td data-etiqueta="Podrás hacer">Rapport que repite</td></tr>
+        <tr><th scope="row">08</th><td data-etiqueta="Sesión">Tejido II: textura y caída</td><td data-etiqueta="Herramienta">Materiales PBR, generación de texturas y parámetros de tela (densidad, flexión, fricción)</td><td data-etiqueta="Artefacto">Material asignado con caída creíble</td><td data-etiqueta="Podrás hacer">Peso y rigidez de la tela</td></tr>
+        <tr><th scope="row">09</th><td data-etiqueta="Sesión">Imagen y campaña</td><td data-etiqueta="Herramienta">Try-on (CatVTON, IDM-VTON), IP-Adapter, luz</td><td data-etiqueta="Artefacto">Campaña de 6 imágenes con modelo consistente</td><td data-etiqueta="Podrás hacer">Campaña consistente</td></tr>
+        <tr><th scope="row">10</th><td data-etiqueta="Sesión">Ficha técnica, consumo y coste</td><td data-etiqueta="Herramienta">LLM + plantilla, BOM/POM, marcada</td><td data-etiqueta="Artefacto">Tech pack exportable con coste FOB</td><td data-etiqueta="Podrás hacer">Tech pack con coste</td></tr>
+        <tr><th scope="row">11</th><td data-etiqueta="Sesión">Normativa y trazabilidad</td><td data-etiqueta="Herramienta">ESPR/DPP: extracción y validación de datos</td><td data-etiqueta="Artefacto">Pasaporte digital con soporte físico</td><td data-etiqueta="Podrás hacer">Pasaporte con QR</td></tr>
+        <tr><th scope="row">12</th><td data-etiqueta="Sesión">Proyecto final y tribunal</td><td data-etiqueta="Herramienta">Todo el stack + marca invitada</td><td data-etiqueta="Artefacto">Cápsula de 4 looks + 1 prenda física + repositorio</td><td data-etiqueta="Podrás hacer">Defender la cápsula</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="cm-mini" style="margin-top:var(--nz-space-3)">Bloque A: sesiones 01-02 · Bloque B: 03-09 · Bloque C: 10-12. Los bloques A y C son obligatorios para todos; el B se puede cursar en dos velocidades: recorrido guiado (sin programar) o recorrido de autor (con código).</p>
+  <p class="cm-mini" style="margin-top:var(--nz-space-3)">Bloque A: sesiones 01-02 · Bloque B: 03-09 · Bloque C: 10-12. Los bloques A y C son obligatorios para todos; el B se puede cursar en dos velocidades: recorrido guiado (sin programar) o recorrido de autor (con código). La sesión 05 usa NeDO sobre patrones de GarmentCode; sin GPU en el aula se imparte con Blender y presets, y se alquila por horas para la comparativa de tejidos.</p>
 </section>
 <!--FIN:B6-->
 <section class="nz-container cm-sec" id="demos">
-  <p class="cm-eyebrow"><span class="cm-num">04</span> Qué se puede hacer</p>
+  <p class="cm-eyebrow"><span class="cm-num">05</span> Qué se puede hacer</p>
   <div class="cm-head">
     <h2 class="nz-h2">Cinco demos que se tocan</h2>
-    <p class="nz-lead">No son capturas: son cálculos. Mueve los controles y observa cómo cambia la prenda, el consumo de tela, el coste y el pasaporte. Es exactamente lo que un alumno entrega cada semana.</p>
+    <p class="nz-lead">No son capturas: son cálculos. Mueve los controles y observa cómo cambia la prenda, el consumo de tela, el coste y el pasaporte. Cada demo enseña una cosa de la lista de arriba: la fórmula del patrón, la caída de la tela, el rapport, el coste y el pasaporte.</p>
   </div>
 
   <div class="cm-panel cm-demo" id="demo-patron">
@@ -460,7 +518,7 @@
         </div>
         <span class="nz-badge nz-badge--neutral">física de muelles</span>
       </div>
-      <p style="margin-top:0">Arrastra la tela con el ratón o el dedo. Las restricciones de muelle son las mismas que usan los motores de simulación: si la rigidez es baja, la prenda se estira como un chicle y deja de ser una prenda.</p>
+      <p style="margin-top:0">Arrastra la tela con el ratón o el dedo. Las restricciones de muelle son las mismas que usan los motores de simulación: si la rigidez es baja, la prenda se estira como un chicle y deja de ser una prenda. En clase se da el salto a la tela cosida de verdad: un patrón de GarmentCode cosido y simulado con NeDO, donde la lana de 620 g/m² cae tiesa y la seda de 85 g/m² fluye.</p>
       <div class="cm-stage cm-stage--tight">
         <canvas id="cvTela" class="cm-canvas" width="640" height="380" aria-label="Simulación de una pieza de tela colgada que se puede arrastrar">Tu navegador no dibuja canvas: la simulación de tela no está disponible.</canvas>
       </div>
@@ -582,15 +640,15 @@
   </div>
 
   <div class="nz-alert nz-alert--info" style="margin-top:var(--nz-space-6)">
-    <div class="nz-alert__body"><span class="nz-alert__title">Lo que estas demos no son</span><span class="nz-alert__msg">No son modelos de IA: son las reglas del oficio escritas en código. Eso es precisamente lo que se enseña primero. Un modelo que escupe un patrón sin estas reglas produce geometría plausible y prendas imposibles.</span></div>
+    <div class="nz-alert__body"><span class="nz-alert__title">Lo que estas demos no son</span><span class="nz-alert__msg">No son modelos de IA: son las reglas del oficio escritas en código. Eso es precisamente lo que se enseña primero. Un modelo que escupe un patrón sin estas reglas produce geometría plausible y prendas imposibles. La otra mitad —tela cosida con física y caída por tejido— se enseña en la sesión 05 con GarmentCode y NeDO.</span></div>
   </div>
 </section>
 <!--FIN:B9-->
 <section class="nz-container cm-sec" id="probador">
-  <p class="cm-eyebrow"><span class="cm-num">05</span> Probador paramétrico</p>
+  <p class="cm-eyebrow"><span class="cm-num">06</span> Probador paramétrico</p>
   <div class="cm-head">
     <h2 class="nz-h2">El maniquí que se adapta a ti — y te devuelve el patrón</h2>
-    <p class="nz-lead">Elige la prenda, cambia las medidas y mira cómo se reconstruye en 3D. En la columna de la derecha, el mismo motor devuelve las piezas listas para imprimir. No es un simulador de tejido: es <strong class="nz-text--peso-fuerte">geometría paramétrica</strong>, que es exactamente lo que hay debajo de una prenda que «se ajusta sola».</p>
+    <p class="nz-lead">Elige la prenda, cambia las medidas y mira cómo se reconstruye en 3D. En la columna de la derecha, el mismo motor devuelve las piezas listas para imprimir. No es un simulador de tejido: es <strong class="nz-text--peso-fuerte">geometría paramétrica</strong>, que es lo que hay debajo de una prenda que «se ajusta sola». La física de tela —costura real y caída por tejido— se aprende en la sesión 05 y se ve en la pestaña Simulación.</p>
   </div>
 
   <div class="cm-probador__grid">
@@ -708,7 +766,7 @@
           <a class="nz-btn nz-btn--ghost nz-btn--sm" href="https://mesh2motion.org/" target="_blank" rel="noopener">Herramienta usada</a>
           <a class="nz-btn nz-btn--ghost nz-btn--sm" href="https://ai-costume-gallery.pages.dev/" target="_blank" rel="noopener">Referencia: Costume DB</a>
         </div>
-        <p class="cm-mini" style="margin-top:var(--nz-space-3)">Honesto: el rig es automático, sin peso fino — los pies patinan al caminar y el vestido es geometría rígida, no tela simulada. Para pliegues con física hace falta un simulador (Blender, Marvelous); para enseñar el <strong class="nz-text--peso-medio">pipeline</strong> —malla, rig, clip— esto es exactamente el primer paso.</p>
+        <p class="cm-mini" style="margin-top:var(--nz-space-3)">Honesto: el rig es automático, sin peso fino — los pies patinan al caminar y el vestido es geometría rígida, no tela simulada. Para pliegues con física hace falta un simulador: Blender, o NeDO sobre el patrón cosido, que es la ruta de la sesión 05; para enseñar el <strong class="nz-text--peso-medio">pipeline</strong> —malla, rig, clip— esto es exactamente el primer paso.</p>
         <p class="cm-mini" style="margin-top:var(--nz-space-2)">Hacia dónde apunta: <a class="cm-link" href="https://ai-costume-gallery.pages.dev/" target="_blank" rel="noopener">Costume DB</a> — un catálogo de vestuario generado con IA (prendas sin personas, formato 2:3, ordenado por categorías). Ese formato de galería es lo que este pipeline puede hacer realmente bien con Blender: cada prenda del archivo, simulada y renderizada limpia — catálogo de marca sin modelo, sin shooting y con la prenda exacta que se va a fabricar.</p>
       </div>
     </div>
@@ -716,7 +774,7 @@
 </section>
 
 <section class="nz-container cm-sec" id="herramientas">
-  <p class="cm-eyebrow"><span class="cm-num">06</span> Talleres-herramienta</p>
+  <p class="cm-eyebrow"><span class="cm-num">07</span> Talleres-herramienta</p>
   <div class="cm-head">
     <h2 class="nz-h2">Cinco cajas de herramientas para una sastrería o una marca pequeña</h2>
     <p class="nz-lead">Esto no es un catálogo: es el equipo mínimo con el que un alumno puede montar su propio estudio. Cada pestaña trae el flujo, lo gratis frente a lo de pago y la trampa que nadie te cuenta.</p>
@@ -788,11 +846,11 @@
     <div class="cm-grid2">
       <div>
         <h3 class="nz-h3" style="margin-top:0">Simulación: descartar antes de cortar</h3>
-        <p>La usas para tirar ideas sin gastar tela. Una prenda simulada no aprueba nada: sirve para decidir qué merece una muestra física. Es un filtro, no un veredicto.</p>
+        <p>La usas para tirar ideas sin gastar tela. Una prenda simulada no aprueba nada: sirve para decidir qué merece una muestra física. Es un filtro, no un veredicto. Desde finales de 2026 hay un solver neural —NeDO— que cose de verdad: la misma prenda de GarmentCode cae distinta según el gramaje y la rigidez del tejido.</p>
         <ol class="cm-flow">
           <li><span class="cm-flow__n">1</span><p><strong class="nz-text--peso-fuerte">Prepara el avatar.</strong> Medido, con pose neutra y proporciones reales de tu cliente, no de una modelo.</p></li>
           <li><span class="cm-flow__n">2</span><p><strong class="nz-text--peso-fuerte">Cose, no superpongas.</strong> Un patrón cosido con costuras reales se comporta distinto a una malla pegada al cuerpo.</p></li>
-          <li><span class="cm-flow__n">3</span><p><strong class="nz-text--peso-fuerte">Asigna tejido con física.</strong> Rigidez, peso y caída. Un denim y una seda no se diferencian en el color.</p></li>
+          <li><span class="cm-flow__n">3</span><p><strong class="nz-text--peso-fuerte">Asigna tejido con física.</strong> Densidad (g/m²), rigidez a flexión y fricción. Un denim de 380 g y una seda de 85 g no se diferencian en el color: se diferencian en cómo caen.</p></li>
           <li><span class="cm-flow__n">4</span><p><strong class="nz-text--peso-fuerte">Muévela.</strong> El test de marcha revela lo que la pose estática esconde: tirantez, aletas, aberturas.</p></li>
         </ol>
         <div class="nz-callout nz-callout--warn" style="margin-top:var(--nz-space-4)">
@@ -800,7 +858,12 @@
         </div>
       </div>
       <div class="cm-panel cm-panel--mute">
-        <div class="cm-panel__cap"><h4 class="nz-h3" style="font-size:var(--nz-text-base);margin:0">Con qué se hace</h4><span class="nz-badge nz-badge--neutral">7 opciones</span></div>
+        <div class="cm-panel__cap"><h4 class="nz-h3" style="font-size:var(--nz-text-base);margin:0">Con qué se hace</h4><span class="nz-badge nz-badge--neutral">8 opciones</span></div>
+        <div class="cm-tool">
+          <div class="cm-tool__top"><strong>NeDO · solver neural de tela</strong><span class="cm-alcance" title="Nivel de alcance: Producir"><span class="cm-alcance__bar"><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg"></span></span>Producir</span><span class="nz-badge nz-badge--warning">GPU NVIDIA</span></div>
+          <p>Solver de tela neural: minimiza el potencial del Euler implícito con iteraciones aprendidas (unos 110.000 parámetros, entrenado sin supervisión en 48 min sobre una RTX 4090). En un vestido cosido de 29.500 triángulos corre a 76 fps y sobre una prenda de dos capas de 45.000 triángulos va más rápido que el tiempo real en una GPU de gama media, sin penetraciones. Generaliza lo que no vio: prendas de varias capas, costuras entre paneles y cuerpos blandos volumétricos. Y con densidad y rigidez del tejido se ve lo que un render fijo no enseña: la misma prenda cae tiesa en lana de 620 g/m² y fluye en seda de 85 g/m².</p><p class="cm-tool__alcance"><span><b>Te lleva a</b>: coser un patrón de GarmentCode y verlo caer con física real, comparar tejidos por su gramaje y exportar el movimiento a Blender.</span><span><b>Techo</b>: pide GPU NVIDIA con CUDA (Linux); es investigación de este trimestre, entrenada con 15 prendas: descarta y compara, no aprueba una muestra.</span></p>
+          <div class="cm-lic"><span>Apache-2.0</span><span>Python · GPU CUDA 12</span><span>dificultad alta</span><a class="cm-link" href="https://github.com/zhojyu/nedo" target="_blank" rel="noopener">repositorio</a></div>
+        </div>
         <div class="cm-tool">
           <div class="cm-tool__top"><strong>Blender + Cloth Lab</strong><span class="cm-alcance" title="Nivel de alcance: Producir"><span class="cm-alcance__bar"><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg"></span></span>Producir</span><span class="nz-badge nz-badge--success">gratis</span></div>
           <p>El motor de tela de Blender con un add-on que añade patrones, costuras, presets de tejido, arrugas y desgarro. Cero coste, curva de aprendizaje real.</p><p class="cm-tool__alcance"><span><b>Te lleva a</b>: descartar diseños y ver la caída antes de cortar tela.</span><span><b>Techo</b>: el motor no es el tejido: sirve para decidir, no para aprobar.</span></p>
@@ -935,12 +998,12 @@
           <div class="cm-lic"><span>suscripción</span><span>web</span><span>dificultad baja</span><a class="cm-link" href="https://www.adobe.com/es/products/firefly.html" target="_blank" rel="noopener">adobe.com</a></div>
         </div>
         <div class="cm-tool">
-                  <div class="cm-tool">
           <div class="cm-tool__top"><strong>ClothLab 3D</strong><span class="cm-alcance" title="Nivel de alcance: Taller"><span class="cm-alcance__bar"><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg"></span><span class="cm-alcance__seg"></span></span>Taller</span><span class="nz-badge nz-badge--warning">solo demo</span></div>
           <p>Estudio de referencia para ilustradores y artistas de IA: maniquí sin rostro con medidas reales, 9 prendas y 10 tejidos sobre un solver XPBD con subpasos, autocolisión, vórtice de viento y cámara lenta; 20 huesos de pose, medias translúcidas por capa y tijeras que cortan la tela. Exporta PNG, clip MP4 de 6 s y un pack ZIP de 5 pasadas alineadas al píxel: RGB, PNG transparente, profundidad y normal para ControlNet, wireframe y metadatos de cuerpo y cámara.</p><p class="cm-tool__alcance"><span><b>Te lleva a</b>: una referencia propia de caída, luz y pose y, sobre todo, el pack de profundidad y normal con el que se controla la imagen que genera la IA.</span><span><b>Techo</b>: licencia propietaria: la demo se usa, copiar su código o sus prendas no; el export es para referencia, no para patrón.</span></p>
           <div class="cm-lic"><span>demo gratis</span><span>Three.js + XPBD</span><span>dificultad baja</span><a class="cm-link" href="https://aronhy.github.io/clothlab-3d/" target="_blank" rel="noopener">demo</a></div>
         </div>
-<div class="cm-tool__top"><strong>anotherhandref</strong><span class="cm-alcance" title="Nivel de alcance: Taller"><span class="cm-alcance__bar"><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg"></span><span class="cm-alcance__seg"></span></span>Taller</span><span class="nz-badge nz-badge--success">gratis</span></div>
+        <div class="cm-tool">
+          <div class="cm-tool__top"><strong>anotherhandref</strong><span class="cm-alcance" title="Nivel de alcance: Taller"><span class="cm-alcance__bar"><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg is-on"></span><span class="cm-alcance__seg"></span><span class="cm-alcance__seg"></span></span>Taller</span><span class="nz-badge nz-badge--success">gratis</span></div>
           <p>Maniquí 3D para referencia de dibujo: posas el cuerpo entero (o sacas la pose de la mano con la cámara), eliges prenda, corte, ajuste, rigidez y pliegues, pones la luz —Rembrandt, lateral, contraluz…— y exportas PNG o guardas la pose en JSON. La ropa se corta de piezas planas, se cose y se simula, así que las arrugas nacen de la pose.</p><p class="cm-tool__alcance"><span><b>Te lleva a</b>: una referencia propia de pose, luz y pliegue en segundos: la base para ilustrar o para controlar la imagen que genera la IA.</span><span><b>Techo</b>: es una reconstrucción libre inspirada en HandRef de moayuisuda, sin repositorio publicable: se usa, no se copia; en poses extremas la tela aún se cruza.</span></p>
           <div class="cm-lic"><span>gratis</span><span>WebGL2 · three.js</span><span>dificultad baja</span><a class="cm-link" href="https://anotherhandref.art/" target="_blank" rel="noopener">anotherhandref.art</a></div>
         </div>
@@ -1002,7 +1065,7 @@
 </section>
 <!--FIN:B12-->
 <section class="nz-container cm-sec" id="ejercicios">
-  <p class="cm-eyebrow"><span class="cm-num">07</span> Ejercicios de ejemplo</p>
+  <p class="cm-eyebrow"><span class="cm-num">08</span> Ejercicios de ejemplo</p>
   <div class="cm-head">
     <h2 class="nz-h2">Dos ejercicios que separan al que promptea del que diseña</h2>
     <p class="nz-lead">Cada uno se entrega con artefacto físico o verificable. Los dos se pueden resolver con herramientas gratuitas; el dinero solo acelera, no aprueba.</p>
@@ -1019,16 +1082,16 @@
         <span class="nz-chip">6 h de clase + 4 h de taller</span>
         <span class="nz-chip nz-chip--accent">entrega física</span>
       </div>
-      <p><strong class="nz-text--peso-fuerte">Enunciado.</strong> Elige una prenda simple —camiseta de manga corta o falda recta— y constrúyela como <em>función</em>: un patrón que se recalcule con la tabla de medidas. Después compruébalo de dos maneras: simulándolo en 3D y cosiéndolo en tela. La pregunta del ejercicio no es «¿queda bonito?», es <strong class="nz-text--peso-fuerte">¿cuánto se desvía mi modelo de la realidad?</strong></p>
+      <p><strong class="nz-text--peso-fuerte">Enunciado.</strong> Elige una prenda simple —camiseta de manga corta o falda recta— y constrúyela como <em>función</em>: un patrón que se recalcule con la tabla de medidas. Después compruébalo de tres maneras: simulándolo en 3D con dos tejidos distintos y cosiéndolo en tela. La pregunta del ejercicio no es «¿queda bonito?», es <strong class="nz-text--peso-fuerte">¿cuánto se desvía mi modelo de la realidad?</strong></p>
 
       <div class="nz-callout nz-callout--note">
         <p><strong class="nz-text--peso-fuerte">Entregables</strong></p>
       </div>
       <ol class="cm-flow">
         <li><span class="cm-flow__n">1</span><p>El patrón parametrizado (script de GarmentCode o archivo de Seamly2D) con la tabla de medidas de tres cuerpos distintos: el tuyo, uno más grande y uno más pequeño.</p></li>
-        <li><span class="cm-flow__n">2</span><p>Las tres prendas simuladas en Blender, con captura frontal, lateral y <strong class="nz-text--peso-fuerte">test de marcha</strong> de cuatro pasos.</p></li>
+        <li><span class="cm-flow__n">2</span><p>Las tres prendas cosidas y simuladas —en Blender con opensew-2 o Cloth Lab, o con NeDO sobre el patrón de GarmentCode—, con captura frontal, lateral y <strong class="nz-text--peso-fuerte">test de marcha</strong> de cuatro pasos, más la misma prenda con dos tejidos: uno estructurado y uno fluido.</p></li>
         <li><span class="cm-flow__n">3</span><p>El patrón en SVG a escala 1:1, impreso y montado, y la foto de la prenda cosida puesta en el cuerpo real.</p></li>
-        <li><span class="cm-flow__n">4</span><p>Una tabla de desviaciones: sisa, escote, largo y ancho real frente al simulado, con una frase explicando cada diferencia.</p></li>
+        <li><span class="cm-flow__n">4</span><p>Una tabla de desviaciones: sisa, escote, largo y ancho real frente al simulado, con una frase explicando cada diferencia; y una fila más para el cambio de tejido, diciendo qué cae distinto y cuánto.</p></li>
       </ol>
 
       <div class="nz-table-wrap nz-table-wrap--apilable">
@@ -1039,7 +1102,7 @@
             <tr><th scope="row">Cierra</th><td data-etiqueta="Qué se mira">La prenda se pone sin pinzas de sastre y el escote no se abre</td><td class="nz-table__num nz-table__right" data-etiqueta="Puntos">15</td></tr>
             <tr><th scope="row">Casa</th><td data-etiqueta="Qué se mira">La copa de manga mide lo mismo que la sisa (±5 mm)</td><td class="nz-table__num nz-table__right" data-etiqueta="Puntos">10</td></tr>
             <tr><th scope="row">Escala</th><td data-etiqueta="Qué se mira">Los tres cuerpos salen del mismo código, sin retoques a mano</td><td class="nz-table__num nz-table__right" data-etiqueta="Puntos">10</td></tr>
-            <tr><th scope="row">Honestidad</th><td data-etiqueta="Qué se mira">La tabla de desviaciones explica los fallos, no los esconde</td><td class="nz-table__num nz-table__right" data-etiqueta="Puntos">5</td></tr>
+            <tr><th scope="row">Honestidad</th><td data-etiqueta="Qué se mira">La tabla de desviaciones explica los fallos y la caída de cada tejido, no los esconde</td><td class="nz-table__num nz-table__right" data-etiqueta="Puntos">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -1098,7 +1161,7 @@
 </section>
 
 <section class="nz-container cm-sec" id="evaluacion">
-  <p class="cm-eyebrow"><span class="cm-num">08</span> Evaluación y riesgos</p>
+  <p class="cm-eyebrow"><span class="cm-num">09</span> Evaluación y riesgos</p>
   <div class="cm-head">
     <h2 class="nz-h2">Se puntúa el criterio, no la estética</h2>
     <p class="nz-lead">Un alumno puede entregar la prenda más fea del curso y sacar matrícula si el patrón cierra, el coste cuadra y el dato es verificable. Lo contrario también es cierto.</p>
@@ -1126,7 +1189,7 @@
       <div class="cm-panel__cap"><h3 class="nz-h3" style="margin:0">Riesgos y cómo se blindan</h3><span class="nz-badge nz-badge--warning">leer antes de firmar</span></div>
       <ul class="nz-list">
         <li class="nz-list__item"><strong class="nz-text--peso-fuerte">Que solo compren la capa generativa.</strong> Si el máster recorta a imagen y vídeo, el profesor es sustituible por un tutorial. Blindaje: el módulo 3-5 (patrón → tela → SVG) es intocable.</li>
-        <li class="nz-list__item"><strong class="nz-text--peso-fuerte">Hardware.</strong> Try-on y difusión piden 12-16 GB de VRAM. Blindaje: Colab, dos equipos con GPU en el aula y alquiler por horas para los picos.</li>
+        <li class="nz-list__item"><strong class="nz-text--peso-fuerte">Hardware.</strong> Try-on y difusión piden 12-16 GB de VRAM, y un solver neural como NeDO pide GPU NVIDIA con CUDA (su entrenamiento cupo en 9-10 GB de una RTX 4090 en 48 min). Blindaje: Colab, dos equipos con GPU en el aula y alquiler por horas para los picos; sin GPU, la sesión 05 se da con Blender y presets.</li>
         <li class="nz-list__item"><strong class="nz-text--peso-fuerte">Licencias.</strong> CLO y Style3D son de pago y las marcas los usan. Blindaje: enseñarlos como destino de exportación, nunca como requisito para aprobar.</li>
         <li class="nz-list__item"><strong class="nz-text--peso-fuerte">Prometer sustitución.</strong> El mensaje correcto no es «la IA diseña sola», sino «el patronista que sepa esto vale el doble».</li>
       </ul>
@@ -1137,7 +1200,7 @@
     <div class="cm-panel">
       <p class="cm-mini" style="margin:0">Gratis para siempre</p>
       <h3 class="nz-h3" style="margin-block:var(--nz-space-2)">El kit base</h3>
-      <p class="cm-mini" style="margin:0">Blender, Seamly2D, GarmentCode, Krita, Inkscape, ComfyUI, Python. Con esto se puede dar el curso entero.</p>
+      <p class="cm-mini" style="margin:0">Blender, Seamly2D, GarmentCode, NeDO (Apache-2.0), Krita, Inkscape, ComfyUI, Python. Con esto se puede dar el curso entero; NeDO solo pide una GPU NVIDIA prestada.</p>
     </div>
     <div class="cm-panel">
       <p class="cm-mini" style="margin:0">Demo o límite</p>
@@ -1157,8 +1220,8 @@
 </section>
 
 <footer class="nz-container cm-foot">
-  <p>Propuesta docente para un máster de diseño y tecnología de moda · Documento de trabajo, octubre de 2026.</p>
-  <p>Fuentes verificadas: repositorios de GarmentCode, Seamly2D, ChatGarment, AIpparel, opensew-2, Cloth Lab, Garment Tool, seams-to-sewing-pattern, ComfyUI-seamless-tiling y PatternDiffusion; Reglamento (UE) 2024/1781 y calendario del acto delegado textil; informes públicos de Heuritech, The F* Word, Calico AI y FashionINSTA.</p>
+  <p>Propuesta docente para un máster de diseño y tecnología de moda · Documento de trabajo, diciembre de 2026.</p>
+  <p>Fuentes verificadas: repositorios de GarmentCode, NeDO (arXiv 2612.31513), Seamly2D, ChatGarment, AIpparel, opensew-2, Cloth Lab, FormFabric, ThreadFit, ClothLab 3D, Garment Tool, seams-to-sewing-pattern, ComfyUI-seamless-tiling y PatternDiffusion; la comparativa pública de lana de 620 g/m² frente a seda de 85 g/m² sobre prendas de GarmentCode (26-dic-2026); Reglamento (UE) 2024/1781 y calendario del acto delegado textil; informes públicos de Heuritech, The F* Word, Calico AI y FashionINSTA.</p>
   <p style="margin-top:var(--nz-space-4)">Hecho con ❤️ por David Antizar</p>
 </footer>
 </main>
