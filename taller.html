@@ -1,0 +1,114 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IAModa · Mesa de patronaje</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:3%;background:#faf7ef;color:#242321;font:15px/1.5 system-ui}header,section,label,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a,b,summary{color:#99391f}h1,h2{font:normal clamp(32px,5vw,68px)/1 Georgia;margin:24px 0}h2{font-size:30px}main{display:grid;grid-template-columns:280px 1fr;gap:22px}aside,article,details{border-top:1px solid;padding:14px 0}label{margin:8px 0}input,select,button,textarea{padding:9px;border:1px solid #ccc5b7;background:white;color:inherit;font:inherit;border-radius:4px}input{width:85px}input[type=color]{height:40px;padding:3px}input[type=checkbox]{width:20px;height:20px}button,summary{cursor:pointer}button:hover,button.active{background:#242321;color:white}figure{margin:14px 0;background-color:#f1ede2;background-image:radial-gradient(#d5d0c4 .8px,transparent 1px);background-size:15px 15px}svg{display:block;width:100%;max-height:62vh}textarea{width:100%;height:140px}small,header{font:13px/1.55 monospace}summary{font-weight:bold}output{display:block;padding:10px;background:#efe9dc}form{margin:0}
+@media(max-width:750px){main{display:flex;flex-direction:column;gap:0}article{order:-1;position:sticky;top:0;background:#faf7ef;z-index:1;padding:4px 0}svg{max-height:34vh}figure{margin:4px 0}button,output{padding:6px;font-size:13px}article small{display:none}nav{gap:4px}article nav:last-child{display:none}}
+@media print{nav,button,header,aside,textarea,details{display:none}main{display:block}}
+</style>
+<header><a href="./#laboratorio">← IAModa / Laboratorio</a><a href="#clase">Itinerario · 4 × 90 min ↓</a></header>
+<h1>Del plano al cuerpo</h1>
+<p>Diseña una prenda, fija su patrón y pruébala en otro figurín. Las medidas están en centímetros.</p>
+<main><aside><form id="form">
+<b>01 / Cuerpo</b>
+<label>Ejemplo<select id="size"><option>A · 156 cm</option><option selected>B · 168 cm</option><option>C · 174 cm</option><option>D · 162 cm</option><option>Personalizado</option></select></label>
+<div id="dims"></div>
+<b>02 / Patrón base</b>
+<label>Modelo<select id="model"><option>Vestido</option><option>Top</option><option>Camiseta</option><option>Blusa</option><option>Falda</option><option>Pantalón</option><option>Short</option><option>Abrigo</option></select></label>
+<div id="cut"></div>
+<label>Fijar patrón<input type="checkbox" id="lock"></label>
+<small>Al fijarlo se conservan las dimensiones de la prenda al cambiar de cuerpo.</small><p>
+<b>03 / Superficie</b>
+<label>Fondo<input type="color" id="base" value="#244c84"></label>
+<label>Motivo<input type="color" id="ink" value="#ffcf83"></label>
+<label>Diseño<select id="motif"><option>Liso</option><option selected>Lunares</option><option>Rayas</option><option>Cuadros</option><option>Flores</option></select></label>
+<label>Repetición<input type="range" min="2" max="14" value="6" id="scale"></label>
+</form>
+<button onclick="save()">Guardar SVG</button> <button onclick="print()">Imprimir ficha</button>
+</aside>
+<article><nav><b>VISTA FRONTAL</b><button id="pen">Dibujar</button><button id="undo">Deshacer</button><button id="clear">Limpiar</button></nav>
+<figure><svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 216" aria-label="Figurín y esquema del patrón delantero"></svg></figure>
+<output id="fit"></output>
+<small>Proyección 2D aproximada. El esquema representa el delantero sin márgenes, pinzas ni despiece de mangas. No sirve para corte ni predice la caída. El dibujo a mano es una anotación fija.</small>
+</article></main>
+<p id="info"></p>
+<h2>Consulta a la IA</h2>
+<p>Elige una tarea y lleva el texto a tu asistente. Usa medidas ficticias y adjunta el boceto si procede. La herramienta funciona en local y no envía datos.</p>
+<select id="task"><option>Revisar el ajuste</option><option>Crear variantes</option><option>Preparar la ficha</option><option>Dirigir la imagen</option></select> <button id="copy">Copiar consulta</button>
+<textarea id="promptText" aria-label="Consulta para IA"></textarea>
+<h2 id="clase">Cuatro sesiones de taller</h2>
+<p>Reto de colección · Diseña una prenda para ir en bicicleta a clase y pasar la tarde en el estudio. Debe permitir sentarse, pedalear y llevar las llaves. Trabajad por parejas alternando diseño y revisión.</p>
+<details open><summary>01 · Medir y trazar</summary><p>15 min · Localiza pecho, cintura y cadera en un figurín. 30 min · Elige la falda B con 8 cm de holgura. Calcula el ancho delantero de cadera (98 + 8) / 2 = 53 cm. Dibuja la línea de cadera. 25 min · Pide a la IA que repita el cálculo para D y compruébalo a mano. 20 min · Entrega los dos planos anotados y explica por qué añadir 4 cm de holgura aumenta el delantero solo 2 cm.</p></details>
+<details><summary>02 · Probar y transformar</summary><p>15 min · Predice qué ocurrirá al fijar B y pasar a C. 25 min · Compara las diferencias de contorno antes y después de desbloquear. 30 min · Cambia el vuelo y compara dos tejidos en el laboratorio 3D de falda. 20 min · Entrega tres vistas y una corrección razonada. ¿Cómo comprobarías la movilidad al sentarte con una toile?</p></details>
+<details><summary>03 · Diseñar la superficie y documentar</summary><p>15 min · Define dos colores y un motivo original. 25 min · Pide tres variantes, reproduce dos y marca dónde casarías el estampado. 30 min · Genera una ficha y comprueba su coste con este supuesto de clase: 1,6 m a 12 €/m, 3 € de fornituras y 45 min a 16 €/h. 20 min · Entrega dos variantes y la ficha corregida. El coste directo de referencia es 34,20 €.</p></details>
+<details><summary>04 · Presentar y defender</summary><p>15 min · Redacta la dirección de imagen. 25 min · Compara la imagen generada con tu SVG en largo, proporción, costuras y motivo. 25 min · Corrige una discrepancia y prepara una lámina con fuentes, permisos, materiales conocidos y datos pendientes. 25 min · Presenta la colección y defiende una sugerencia de IA que descartaste.</p></details>
+<p><b>Evaluación sobre 10</b> · 3 puntos por trazado y cálculos reproducibles, 3 por ajuste en dos cuerpos, 2 por coherencia de ficha y diseño y 2 por documentar consultas, errores y decisiones propias.</p>
+<script>
+const $=id=>document.getElementById(id), num=id=>+$ (id).value
+const profiles=[[156,82,64,90,36],[168,92,74,98,39],[174,106,90,114,43],[162,120,106,130,46]]
+const fields=['Estatura','Pecho','Cintura','Cadera','Hombro a hombro','Holgura total','Largo','Apertura por lado']
+const ranges=[[140,195],[70,145],[52,140],[75,155],[30,55],[0,30],[25,150],[0,22]]
+fields.forEach((s,i)=>$(i<5?'dims':'cut').insertAdjacentHTML('beforeend','<label>'+s+'<input required type="number" step="any" min="'+ranges[i][0]+'" max="'+ranges[i][1]+'" id="n'+i+'"></label>'))
+function body(){profiles[$('size').selectedIndex]?.forEach((v,i)=>$('n'+i).value=v)}
+function style(){let m=$('model').selectedIndex;$('n6').min=m===5||m===6?32:m===4?25:38;[8,[100,46,62,66,60,98,42,110][m],[14,0,1,3,12,2,2,6][m]].forEach((v,i)=>$('n'+(5+i)).value=v)}
+body();style()
+let fixed,strokes=[],drawing=false,line
+const board=$('board')
+function render(){
+if(!$('form').checkValidity()){$('fit').textContent='Revisa las medidas y sus límites.';return}
+let data=fields.map((_,i)=>num('n'+i)),[h,b,w,c,s]=data
+if(!$('lock').checked)fixed=data
+let [H,B,W,C,S,e,L,f]=fixed,m=$('model').selectedIndex,lower=m>=4&&m<=6,pants=m===5||m===6
+let y=h*.38+6,t=h*.24,k=h*.12,r=b/6,a=w/6,d=c/6,u=s/2,end=h+6
+let T=H*.24,K=H*.12,R=(B+e)/4,A=(W+e)/4,D=(C+e)/4
+let l=lower?L:L-T,sl=[0,0,10,26,0,0,0,28][m]
+let path=(q,fill,stroke='#352e28')=>'<path d="'+q+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".45" stroke-linejoin="round"/>'
+let half='M0 '+(-t-6)+' H5 V'+(-t)+' L'+u+' '+(4-t)+' L'+(u+7)+' 4 l3 24 q-3 9 -5 0 L'+(r+1)+' '+(12-t)+' Q'+r+' -12 '+a+' 0 Q'+d+' '+k*.5+' '+d+' '+k+' L'+(d-4)+' '+h*.37+' Q'+(d-2)+' '+h*.45+' '+(d-6)+' '+(end-y-4)+' l3 4 h-10 L1 '+(k+8)+' H0'
+let skin='#d4b099',human=path(half,skin)+ '<g transform="scale(-1 1)">'+path(half,skin)+'</g><ellipse cy="'+(-t-12)+'" rx="7" ry="10" fill="'+skin+'" stroke="#543" stroke-width=".4"/>'
+function shape(z){
+let side=i=>{let x=v=>v*i*z
+let q=lower?'M0 0 H'+x(A):'M0 '+(6-T)+' Q'+x(5)+' '+(6-T)+' '+x(6)+' '+(-T)+' L'+x(S/2)+' '+(3-T)+(sl?' l'+x(10)+' '+sl+' l'+x(-9)+' 3':'')+' L'+x(R)+' '+(T*-.54)
+if(!lower&&l<0)return q+' L'+x(A+f)+' '+l
+if(!lower)q+=' L'+x(A)+' 0'
+let width=A+(D-A)*Math.min(1,l/K)
+if(l>K)q+=' L'+x(D)+' '+K
+q+=' L'+x(width+f)+' '+l
+if(pants)q+=' H'+x(2)+' L0 '+Math.min(K+7,l-4)
+else q+=' H0'
+return q}
+return side(1)+' '+side(-1)
+}
+let n=num('scale'),color=$('ink').value,j=$('motif').selectedIndex
+let motif=['','<circle cx="5" cy="5" r="1.45"/>','<rect width="3" height="10"/>','<path opacity=".6" d="M0 0h5v10H0z"/><path opacity=".6" d="M0 0h10v5H0z"/>',[0,90,180,270].map(v=>'<ellipse transform="rotate('+v+' 5 5)" cx="5" cy="3" rx="1.2" ry="2"/>').join('')][j]
+let defs='<defs><pattern id="cloth" patternUnits="userSpaceOnUse" width="'+n+'" height="'+n+'" viewBox="0 0 10 10"><rect width="10" height="10" fill="'+$('base').value+'"/><g fill="'+color+'">'+motif+'</g></pattern></defs>'
+let txt=(x,Y,v)=>'<text x="'+x+'" y="'+Y+'" font-family="monospace" font-size="4" text-anchor="middle" fill="#573e32">'+v+'</text>'
+let figureScale=Math.min(1,194/Math.max(end,y+l),48/((Math.max(A,D)+f)*.667));let zoom=Math.min(1,174/L,47/(Math.max(D,A)+f))
+let garment=path(shape(.667),'url(#cloth)')+([3,7].includes(m)?path('M0 '+(6-T)+' V'+l,'none'):'')
+let guide=(v,Y,label)=>'<g stroke-dasharray="2 1">'+path('M-'+v+' '+Y+' H'+v,'none')+'</g>'+txt(0,Y-2,label+' '+(2*v).toFixed(1))
+board.innerHTML=defs+txt(52,6,'01 / '+$('model').value)+txt(155,6,'02 / DELANTERO · cm')+'<g transform="translate(52 '+(10+y*figureScale)+') scale('+figureScale+')">'+human+garment+'</g><g transform="translate(155 '+(18+(lower?0:T)*zoom)+') scale('+zoom+')">'+path(shape(1),'#fffaf0')+(lower?'':guide(R,-T*.54,'P'))+(l>=0?guide(A,0,'C'):'')+(l>K?guide(D,K,'K'):'')+txt(0,l+7,'Largo '+L)+'</g><g id="marks"></g>'
+let dif=[...lower?[]:[['Pecho',B+e-b]],...l>=0?[['Cintura',W+e-w]]:[],...l>K?[['Cadera',C+e-c]]:[]]
+let result=dif.map(([name,v])=>name+' '+(v>=0?'+':'')+(+v.toFixed(1))+' cm').join(' · ')
+$('fit').textContent=result+(dif.some(x=>x[1]<0)?' · Falta contorno':'')+(y+l>end?' · El bajo rebasa el suelo':'')
+$('info').textContent='Contornos de referencia menos cuerpo. P = pecho, C = cintura, K = cadera. Ancho delantero = (contorno base + holgura) / 2 antes de abrir el bajo. Perfiles ficticios. Esquema sin márgenes ni pinzas. Validar en toile. '+fields.slice(0,5).map((v,i)=>v+' '+data[i]).join(' · ')
+$('promptText').value='Soy estudiante de patronaje. '+$('model').value+', largo '+L+' cm, apertura lateral '+f+' cm, '+$('motif').value+', colores '+$('base').value+' y '+color+', módulo gráfico '+n+' unidades. Cuerpo actual y base del patrón en cm (estatura, pecho, cintura, cadera, hombros): '+data.slice(0,5)+' y '+fixed.slice(0,5)+'. Holgura base '+e+' cm. '+['Recalcula las diferencias de contorno paso a paso. Propón una corrección y una prueba sentada en toile.','Propón tres variantes para ir en bici a clase. Cambia solo una variable en cada una y justifica cómo probarla.','Haz una ficha de taller con medidas, piezas, acabados y tabla de costes. Marca lo desconocido como pendiente.','Genera una imagen frontal de catálogo fiel al boceto adjunto. Respeta las proporciones, el largo y el motivo. Fondo neutro.'][$('task').selectedIndex]+' Separa supuestos de datos comprobados.'
+marks()
+}
+function marks(){$('marks').innerHTML=strokes.map(p=>'<path d="'+p+'" stroke="#e64320" stroke-width=".85" fill="none"/>').join('')}
+$('form').oninput=ev=>{
+let id=ev.target.id
+if(id==='size')body()
+if(/^n[0-4]$/.test(id))$('size').selectedIndex=4
+if(id==='model')style()
+for(let key of ['model','n5','n6','n7'])$(key).disabled=$('lock').checked
+render()}
+$('form').onsubmit=e=>e.preventDefault()
+$('task').onchange=render
+$('pen').onclick=()=>{drawing=!drawing;$('pen').classList.toggle('active',drawing);board.style.touchAction=drawing?'none':'auto'}
+function point(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());return p.x.toFixed(2)+' '+p.y.toFixed(2)}
+board.onpointerdown=e=>{if(drawing){board.setPointerCapture(e.pointerId);line='M'+point(e);strokes.push(line)}}
+board.onpointermove=e=>{if(line){line+=' L'+point(e);strokes[strokes.length-1]=line;marks()}}
+board.onlostpointercapture=()=>line=null
+$('undo').onclick=()=>{strokes.pop();marks()}
+$('clear').onclick=()=>{strokes=[];marks()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('promptText').value);$('copy').textContent='Copiado';setTimeout(()=>$('copy').textContent='Copiar consulta',1500)}catch{$('promptText').select()}}
+function save(){if(!$('form').reportValidity())return;let link=document.createElement('a');link.download='IAModa-'+$('model').value+'.svg';link.href=URL.createObjectURL(new Blob([board.outerHTML],{type:'image/svg+xml'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+render()
+</script></html>
