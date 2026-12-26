@@ -1,93 +1,82 @@
-# IAModa — De la idea a la prenda
+# IAModa — IA para moda y patronaje
 
-Propuesta de asignatura de IA aplicada al ciclo del producto de moda, en un único HTML.
+Curso corto de IA aplicada a la moda y al patronaje, en una sola página.
 
 **Web:** https://ntizar.github.io/IAModa/
 
-Documento único (`index.html`, ~190 KB) con un plan de estudios de IA aplicada a la moda y
-**seis artefactos interactivos que calculan de verdad**: patrón paramétrico, simulación de tela,
-estampado tileable, ficha técnica con coste, pasaporte digital (ESPR) y probador 3D con prendas
-que se autoajustan.
-
-El índice de la web es una lista de **17 cosas que el alumno sabrá hacer** al terminar (sección
-01, en cuatro paneles por bloque: criterio, cadena digital ×2 y cierre), cada una con su sesión y
-su artefacto; la tabla del plan repite la misma promesa en una frase por sesión ("Podrás hacer").
+`index.html` es el curso entero: portada, programa de **cuatro sesiones con cuatro entregas**
+(patrón imprimible, prenda cosida y simulada, ficha con coste, campaña y pasaporte), un
+**laboratorio de caída en 3D** que funciona de verdad en el navegador y las fuentes. Diseño propio
+sobre papel crema (Bodoni Moda + IBM Plex), **sin Aurora**.
 
 ## Abrir
 
+Doble clic en `index.html` o:
+
 ```bash
-# doble clic o:
 start index.html
 ```
 
-Necesita red la primera vez: el CSS viene del CDN de Aurora pineado a `v10.5.0`
-(`tokens.css` + `packs/all.css`) y la fuente Inter viaja en ese CSS.
+Necesita red para las fuentes (Google Fonts) y para `three.min.js` (jsDelivr, `three@0.160.0`, UMD).
+Si no hay Three o no hay WebGL, el laboratorio lo dice y el patrón 2D sigue funcionando.
 
 ## Verificar antes de entregar
 
 ```bash
-node --experimental-websocket tools/medir-pagina.mjs index.html 320,360,390,414,768,1440
-# -> 0 desbordes; sale con código 1 si algo desborda
+# 0 errores JS, la física distingue tejidos, tirar de la tela engancha, los controles recalculan
+CHROME_BIN=... node --experimental-websocket tools/probar_taller.mjs index.html
 
-node --experimental-websocket tools/capturar.mjs index.html 1440 ./cap tesis,plan,demos,herramientas
-# -> PNG por sección (captureBeyondViewport, sin depender del scroll)
+# 0 desbordes a 320…1440 (sale con 1 si algo desborda)
+CHROME_BIN=... node --experimental-websocket tools/medir-pagina.mjs index.html 320,360,390,768,1024,1440
 
-python <ruta-al-repo-Aurora>/scripts/auditar-uso.py index.html
-# -> 0 fallos
+# capturas por sección (PNG, sin depender del scroll)
+node --experimental-websocket tools/capturar.mjs index.html 1440 ./cap portada,programa,laboratorio,metodo,fuentes
 ```
+
+`probar_taller.mjs` usa Chrome headless con SwiftShader (`--use-angle=swiftshader
+--enable-unsafe-swiftshader`). El gancho de prueba es `window.__taller`
+(`pausar()`, `reposar(n)`, `tejido(id)`, `datos()`, `puntoTela()`, `enTiron()`).
 
 ## Estructura del documento
 
 | Sección | Qué contiene |
 |---|---|
-| Hero | qué sabrás hacer al terminar en una frase, 4 KPIs, accesos |
-| 01 Aprender | índice de 17 capacidades en 4 paneles (bloques A · B ×2 · C), cada una con su sesión y su artefacto |
-| 02 Tesis | capa commodity vs cadena que distingue, regla anti-slop |
-| 03 Cadena | 9 eslabones, con «IA hace» y «IA falla» en cada uno · tela cosida (GarmentCode + NeDO) en el eslabón 5 |
-| 04 Plan | 12 sesiones en tabla apilable de 5 columnas (# / sesión / herramienta / artefacto / **podrás hacer**) + bloques A/B/C |
-| 05 Demos | 5 demos interactivas (SVG + 2 canvas + tablas + checklist) |
-| 06 Probador 3D | maniquí paramétrico + 5 prendas que se autoajustan + patrón y descarga SVG — geometría, no física |
-| 07 Herramientas | 5 pestañas × 32 fichas, cada una con nivel de alcance (1-4), «te lleva a» y «techo» (NeDO en Simulación) |
-| 08 Ejercicios | 2 ejercicios completos: enunciado, entregables, rúbrica y trampa |
-| 09 Evaluación | rúbrica de 5 ejes, riesgos (GPU NVIDIA incluida), kit de arranque |
+| Portada | titular, ficha del curso (4 × 90 min, qué llevas) y accesos |
+| Programa | 4 sesiones: qué sabrás, qué te llevas, con qué herramienta |
+| Laboratorio | falda cosida en 3D con física + patrón 2D acotado + controles |
+| Método | 3 reglas: el oficio manda, si no se rompe no se aprende, la tela decide |
+| Fuentes | GarmentCode, NeDO, Blender, Cloth Lab, CatVTON/IDM‑VTON, ESPR |
 
-## Probador 3D
+## Laboratorio de caída (el probador)
 
-`three.js` desde jsDelivr (`three@0.169.0`), escena en centímetros. El cuerpo y las prendas
-se generan anillo a anillo (`anillos(perfil, …)`): cada perfil es una lista de
-`{y, rx, rz, cx}` derivada de pecho, cintura, cadera y largo. Al mover un slider se
-destruye la geometría anterior (`dispose()`) y se reconstruye; el patrón 2D se calcula con
-las mismas medidas.
+Un **solver de posición incremental (PBD)** propio, dentro de la página (~350 líneas de JS):
 
-- Enlace directo: `index.html?prenda=vestido&pecho=110&cintura=90`.
-- Sin red el módulo cae al modo patrón 2D y lo dice en el estado del visor.
-- Aviso honesto: **no es un motor de tela**; es geometría paramétrica. Los pliegues son
-  una modulación senoidal del radio, no física. La física de tela cosida se enseña en la sesión
-  05 con patrones de GarmentCode y el solver neural NeDO (ver `docs/2026-12-26-nedo-garmentcode.md`).
-- **Rig & pasarela**: el propio probador exporta el vestido a `assets/vestido-animado.glb`
-  (flujo completo en el skill `pipeline-3d-mesh2motion`), auto-rig humano de 66 huesos y
-  4 animaciones CC0 de Mesh2Motion, animadas on-demand con three.js al llegar al scroll.
+- **Cuerpo**: maniquí de sastre con `LatheGeometry` a partir de una tabla (y, radio) derivada de la
+  cintura, escalado elíptico (`SX 1.18`, `SZ 0.88`). Sin brazos ni cabeza, sobre mástil y base.
+- **Patrón → tela**: la tela es una malla cilíndrica/elíptica `72 × nY` cuyo radio y altura salen
+  de las mismas medidas que dibuja el patrón 2D: cintura + 2 cm de holgura, largo, vuelo radial.
+  La fila superior queda fijada a la cintura; hay costura cerrada (anillo con `% nT`).
+- **Restricciones**: estiro (vecinos, con holgura) `k = 1`; sesgo (diagonales) `k = 0.14`.
+  **Flexión** bicuadrática explícita: `a = k_Dobla · ∇²(∇²p0 − ∇²p)`, con k_Dobla por tejido
+  (lana 2400, denim 950, lino 260, seda 12 s⁻²). Colisión elíptica con el cuerpo y suelo.
+- **Tejidos**: lana 620, denim 380, lino 180, seda 85 g/m². Cambiar de tejido reconstruye la tela
+  (se vuelve a colgar), igual que hacían las demos de NeDO y GarmentCode.
+- **Medida**: «vuelo simulado» = radio medio del bajo (métrica elíptica normalizada) − radio de
+  cintura de la tela, en cm; «pliegues» = máximos locales del radio del bajo suavizado 1‑2‑1 por
+  encima de la media; masa = gramaje × área del trapecio del patrón.
+- **Patrón 2D**: sector anular real (radio interior `r1 = wt·L/(wb−wt)`, `r2 = r1 + L`), con
+  arco de cintura en rojo discontinuo, hilo en azul, cota de largo y rótulos; si vuelo = 0 es
+  rectángulo. Los mismos números en pantalla: p. ej. cintura 76 cm (74 + 2), largo 72, vuelo 16,
+  bajo 177 cm.
+- **Interacción**: arrastrar sobre la tela la sujeta (pin por PBD, rayo→plano de cámara); arrastrar
+  fuera gira la cámara (órbita propia, sin OrbitControls); rueda/pinza acercan.
 
-## Simulación de tela cosida (sesión 05)
+Medido con `probar_taller.mjs` (reposo 700 pasos, 1/120 s cada uno): lana 5,36 cm de vuelo y 7
+pliegues; denim 4,73 y 10; lino 4,27 y 14; seda 4,02 y 14. Diferencia lana↔seda: 25 % de vuelo y
+el doble de pliegues, reproducible y sin errores JS.
 
-`docs/2026-12-26-nedo-garmentcode.md`: la demo pública del 26-dic-2026 —patrones de **GarmentCode**
-cosidos y simulados con **NeDO** (Apache-2.0, arXiv 2612.31513): la misma prenda cae tiesa en
-**lana de 620 g/m²** y fluye en **seda de 85 g/m²**. En la web: NeDO es la primera ficha de la
-pestaña Simulación (alcance Producir, aviso «GPU NVIDIA»), la sesión 05 del plan nombra la ruta y
-el ejercicio 1 pide la comparativa de dos tejidos.
-
-Sin comprobar en la VM: no hay GPU NVIDIA (NeDO pide Linux + CUDA 12) y el puente
-GarmentCode → NeDO no tiene script publicado; hay que montarlo antes de dar la sesión.
-
-## Notas de implementación
-
-- Todo el cálculo de las demos es local (sin IA, sin red): son las reglas del oficio en código.
-- La tela es un integrador de Verlet con restricciones de distancia y pinzas fijas.
-- El estampado usa un PRNG determinista por celda y dibuja el motivo repetido en los bordes
-  cuando «sin costura» está activo; al apagarlo se ve la costura a propósito.
-- Las pestañas son mejora progresiva: sin JavaScript se ven los cinco paneles apilados.
-
-Hecho con ❤️ por David Antizar
+Aviso honesto: es un solver didáctico propio, no NeDO. No hay GPU NVIDIA en la VM; las cifras de
+NeDO del curso son las de sus autores (`docs/2026-12-26-nedo-garmentcode.md`).
 
 ## Curso de agentes
 

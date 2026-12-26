@@ -82,7 +82,7 @@ const MEDIDA = `(() => {
     url: location.href.slice(-40), titulo: document.title.slice(0, 30), secciones: document.querySelectorAll('main section').length,
     cw, sw: d.scrollWidth, alto: Math.round(d.scrollHeight),
     hojas: document.styleSheets.length,
-    navDisplay: getComputedStyle(document.querySelector('.nz-navbar') || document.body).display,
+    navDisplay: getComputedStyle(document.querySelector('.cab') || document.body).display,
     culpables: culpables.slice(0, 6)
   };
 })()`;
@@ -102,15 +102,15 @@ for (const ancho of anchos) {
     if (sucesos.slice(antes).some(s => s.method === 'Page.loadEventFired')) break;
     await sleep(100);
   }
-  // espera activa: que el CSS del CDN este realmente aplicado (navbar flex) o 12 s
+  // espera activa: fuentes y hoja propias listas (sin depender de un CDN) o 12 s
   let listo = false;
   for (let i = 0; i < 40; i++) {
     const ok = await evaluar(sessionId,
-      "(() => { const n = document.querySelector('.nz-navbar'); return !!n && getComputedStyle(n).display === 'flex'; })()");
+      "(() => document.readyState === 'complete' && (!document.fonts || document.fonts.status === 'loaded'))()");
     if (ok) { listo = true; break; }
     await sleep(300);
   }
-  if (!listo) console.log('  AVISO: el CSS no llego a aplicarse en esta pasada (CDN lento)');
+  if (!listo) console.log('  AVISO: las fuentes no llegaron a cargar en esta pasada');
   await sleep(600);
   const m = await evaluar(sessionId, MEDIDA);
   const desborda = m.sw > m.cw + 1;
